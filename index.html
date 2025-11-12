@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Födelsesdagskort till min syster 💖</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top left, #ff69b4, #ffc0cb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1500px;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .scene {
+        width: 90%;
+        max-width: 400px;
+        height: 70vh;
+        position: relative;
+        z-index: 5;
+      }
+
+      .card {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        transform-style: preserve-3d;
+        transition: transform 1.2s ease-in-out;
+        cursor: pointer;
+        z-index: 10;
+      }
+
+      .card.open {
+        transform: rotateY(-160deg);
+      }
+
+      .front,
+      .inside {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .front {
+        background: linear-gradient(135deg, #e91e63, #f8bbd0);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .front h1 {
+        font-size: 1.8em;
+        margin: 10px;
+      }
+
+      .inside {
+        background: rgb(255, 108, 172);
+        color: #333;
+        transform: rotateY(180deg);
+        padding: 25px;
+        text-align: center;
+      }
+
+      .inside h2 {
+        color: #e91e63;
+      }
+
+      .poem {
+        margin-top: 15px;
+        font-style: italic;
+        line-height: 1.5em;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 100;
+      }
+
+      @keyframes sparkle {
+        0% {
+          transform: translate(0, 0) scale(1) rotate(0deg);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(var(--xMove), var(--yMove)) scale(1.2)
+            rotate(180deg);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translate(calc(var(--xMove) * 2), calc(var(--yMove) * 2))
+            scale(0) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .glitter {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: radial-gradient(circle, var(--color), transparent);
+        border-radius: 50%;
+        opacity: 0.9;
+        animation: sparkle 2s ease-out forwards;
+      }
+
+      .emoji {
+        position: absolute;
+        font-size: var(--size);
+        animation: sparkle 2.5s ease-out forwards;
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+      }
+
+      @media (max-width: 600px) {
+        .scene {
+          height: 60vh;
+        }
+        .front h1 {
+          font-size: 1.5em;
+        }
+        .inside h2 {
+          font-size: 1.3em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="card" id="card">
+        <div class="front">
+          <h1>💪 GRATTIS💖</h1>
+          <p>Världens bästa Ann-Louise <br> <br> <br> <br>Tryck på mig</p>
+        </div>
+        <div class="inside">
+          <h2>🎉 Grattis på födelsedagen, kära syster! 🎉</h2>
+          <p class="poem">
+            Ålder är bara en siffra… men i ditt fall en riktigt stor och
+            imponerande siffra! 😄 <br> Nej då, du är inte gammal, du är bara en
+            klassiker som ett riktigt bra vin. 🍷 <br> Du är inte bara en fantastisk
+            syster, utan också en riktigt stor förebild, stark och modig 🌟 <br> Du visar oss alla hur man kan möta livet med styrka,
+            humor och värme. <br>
+            Tack för att du inspirerar oss med ditt skratt, din kämparglöd och
+            med ett hjärta av guld. 💕 <br> Jag hoppas att denna dag
+            blir lika underbar och glittrig som du är <br> fylld med skratt,
+            kärlek, och allt som får ditt hjärta att le. ✨
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+      const card = document.getElementById("card");
+      const overlay = document.getElementById("overlay");
+      const emojis = ["💖", "🦋", "💪", "🌸", "🌈", "✨", "🌷", "💎", "🌺"];
+
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+        if (card.classList.contains("open")) {
+          emojiExplosion();
+          glitterExplosion();
+        }
+      });
+
+      function emojiExplosion() {
+        const rect = card.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        for (let i = 0; i < 150; i++) {
+          const span = document.createElement("span");
+          span.classList.add("emoji");
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          overlay.appendChild(span);
+
+          span.style.left = `${centerX}px`;
+          span.style.top = `${centerY}px`;
+          span.style.setProperty("--size", `${Math.random() * 25 + 20}px`);
+
+          span.style.setProperty("--xMove", `${(Math.random() - 0.5) * 400}px`);
+          span.style.setProperty("--yMove", `${(Math.random() - 0.8) * 400}px`);
+          span.style.animationDuration = `${1.8 + Math.random() * 1.5}s`;
+
+          setTimeout(() => span.remove(), 9000);
+        }
+      }
+
+      function glitterExplosion() {
+        for (let i = 0; i < 1000; i++) {
+          const glitter = document.createElement("div");
+          glitter.classList.add("glitter");
+          glitter.style.left = Math.random() * window.innerWidth + "px";
+          glitter.style.top = Math.random() * window.innerHeight + "px";
+          glitter.style.setProperty("--color", randomColor());
+          glitter.style.setProperty(
+            "--xMove",
+            `${(Math.random() - 0.5) * 200}px`
+          );
+          glitter.style.setProperty(
+            "--yMove",
+            `${(Math.random() - 1) * 300}px`
+          );
+          glitter.style.animationDuration = 1 + Math.random() * 2 + "s";
+          overlay.appendChild(glitter);
+          setTimeout(() => glitter.remove(), 2000);
+        }
+      }
+
+      function randomColor() {
+        const colors = [
+          "#ff69b4",
+          "#ffd700",
+          "#ffb6c1",
+          "#dda0dd",
+          "#ffffff",
+          "#f0e68c",
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+    </script>
+  </body>
+</html>
